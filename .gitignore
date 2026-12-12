@@ -1,0 +1,58 @@
+# ==========================================
+# 1. FOLDER BAWAAN HOSTING / SERVER (cPanel)
+# ==========================================
+.well-known/
+.well-known/*
+cgi-bin/
+cgi-bin/*
+
+# ==========================================
+# 2. KONFIGURASI SERVER & KREDENSIAL SENSITIF
+# ==========================================
+.user.ini
+php.ini
+.env
+.env.*
+*.local.php
+cpanel-private-config.php
+config.local.php
+secrets.php
+
+# ==========================================
+# 3. FILE LOG, CACHE & FILE SEMENTARA
+# ==========================================
+*.log
+*.cache
+*.tmp
+*.temp
+*.bak
+*.swp
+error_log
+php_error.log
+
+# ==========================================
+# 4. FILE UPLOAD / USER GENERATED (OPSIONAL)
+# Aktifkan baris di bawah jika tidak ingin mengunggah file hasil upload user
+# ==========================================
+# assets/avatars/*
+# !assets/avatars/.gitkeep
+
+# ==========================================
+# 5. FILE SISTEM OPERASI & EDITOR / IDE
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ==========================================
+# 6. DEPENDENCY MANAGER (JIKA DIGUNAKAN)
+# ==========================================
+/vendor/
+/node_modules/

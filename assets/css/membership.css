@@ -1,0 +1,61 @@
+/* Mengatur tampilan paket membership, pembayaran, dan riwayat transaksi. */
+.plan-card {
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.plan-card label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.plan-price {
+  font-weight: 700;
+  color: #e50914;
+  margin-top: 4px;
+}
+
+.history-box {
+  margin-top: 20px;
+  border-top: 1px solid #333;
+  padding-top: 14px;
+  font-size: 0.85rem;
+}
+
+.history-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #222;
+}
+
+.membership-logout-form {
+  margin: 0;
+}
+
+.membership-logout-button {
+  width: auto;
+  padding: 8px 16px;
+}
+
+.membership-card {
+  max-width: 520px;
+}
+
+.membership-intro {
+  margin-bottom: 16px;
+  color: #b3b3b3;
+}
+
+.plan-description {
+  margin-top: 4px;
+  color: #b3b3b3;
+  font-size: 0.85rem;
+}
+
+.history-expiry {
+  color: #aaa;
+}

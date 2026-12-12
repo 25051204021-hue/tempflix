@@ -1,0 +1,172 @@
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/lato-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/lato-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/lato-black.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-semibold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg-main: #141414;
+  --bg-card: #1f1f1f;
+  --bg-nav: rgba(20, 20, 20, 0.92);
+  --accent: #e50914;
+  --accent-hover: #c11119;
+  --text-main: #ffffff;
+  --text-muted: #b3b3b3;
+  --border-subtle: #2e2e2e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Lato", "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.hero-title,
+.row-title,
+.content-heading,
+.brand-logo,
+.brand {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Header untuk Auth, Profil, dan Admin */
+.topbar-simple {
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-nav {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn-nav:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn-logout {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-logout:hover {
+  background: var(--accent-hover);
+}
+
+.logout-form-inline {
+  display: inline-block;
+}
+
+/* Alert Messages */
+.alert {
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 18px;
+  line-height: 1.45;
+}
+
+.alert-err {
+  background: #991b1b;
+  color: #fecaca;
+}
+
+.alert-ok {
+  background: #14532d;
+  color: #bbf7d0;
+}

@@ -1,0 +1,58 @@
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+# TEMPFLIX security rules
+Options -Indexes -MultiViews
+
+<FilesMatch "(?i)(^\.|\.((sql)|(md)|(zip)|(log)|(ini)|(sample))$|\.local\.php$)">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(database|security|membership_helper|age_gate|midtrans|smtp-mailer)\.php$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Alihkan akses GET ke /index.php langsung ke URL utama (/)
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[\s?] [NC]
+    RewriteRule ^ /%1 [R=302,L]
+
+    # 2. Panel Admin tetap memiliki URL bersih tersendiri (/admin-dashboard)
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?admin-dashboard\.php[\s?] [NC]
+    RewriteRule ^ /%1admin-dashboard [R=302,L]
+
+    # 3. Rapikan trailing slash pada URL non-folder
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{THE_REQUEST} \s/+(.+?)/+[\s?]
+    RewriteRule ^.+/$ /%1 [R=302,L]
+
+    # 4. Hubungkan URL tanpa .php ke file .php aslinya (halaman non-admin otomatis mengarah ke /)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L,QSA]
+</IfModule>
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php8_module>
+   php_value error_log "/home/tempflix/logs/php.error.log"
+   php_flag log_errors On
+   php_value auto_prepend_file "/home/tempflix/tempflix-private.php"
+</IfModule>
+<IfModule lsapi_module>
+   php_value error_log "/home/tempflix/logs/php.error.log"
+   php_flag log_errors On
+   php_value auto_prepend_file "/home/tempflix/tempflix-private.php"
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
